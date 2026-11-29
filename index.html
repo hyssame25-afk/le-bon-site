@@ -57,7 +57,10 @@
    { "@type": "Question", "name": "La maquette est vraiment gratuite ?", "acceptedAnswer": { "@type": "Answer", "text": "Oui. Je prépare une première version de votre site avec votre nom et vos métiers. Si elle ne vous plaît pas, vous ne payez rien." } },
    { "@type": "Question", "name": "Je n'ai pas de photos ni de textes, c'est un problème ?", "acceptedAnswer": { "@type": "Answer", "text": "Non. Quelques photos prises avec votre téléphone suffisent. Les textes, je les écris pour vous." } },
    { "@type": "Question", "name": "Mon site sera-t-il visible sur Google ?", "acceptedAnswer": { "@type": "Answer", "text": "Oui. Chaque site est préparé pour Google et déclaré à Google à la mise en ligne. Je vous aide aussi à créer votre fiche Google." } },
-   { "@type": "Question", "name": "L'abonnement est obligatoire ?", "acceptedAnswer": { "@type": "Answer", "text": "Il paie le nom de domaine, l'hébergement et les modifications, sans quoi le site n'est pas en ligne. Il est sans engagement, et le nom de domaine est à votre nom." } }
+   { "@type": "Question", "name": "L'abonnement est obligatoire ?", "acceptedAnswer": { "@type": "Answer", "text": "Il paie le nom de domaine, l'hébergement et les modifications, sans quoi le site n'est pas en ligne. Il est sans engagement, et le nom de domaine est à votre nom." } },
+   { "@type": "Question", "name": "Comment se passe le paiement ?", "acceptedAnswer": { "@type": "Answer", "text": "Vous recevez d'abord un devis écrit. Vous payez seulement quand la maquette vous plaît, avant la mise en ligne, par virement. Vous recevez une facture à chaque paiement." } },
+   { "@type": "Question", "name": "Et si j'arrête l'abonnement ?", "acceptedAnswer": { "@type": "Answer", "text": "Vous arrêtez quand vous voulez, par simple e-mail, avant la fin du mois en cours. Le nom de domaine est à votre nom, il reste à vous. Je vous envoie les fichiers de votre site et le code pour le transférer ailleurs." } },
+   { "@type": "Question", "name": "Tout se fait à distance ?", "acceptedAnswer": { "@type": "Answer", "text": "Oui. Tout se passe par écrit : formulaire, e-mail, WhatsApp ou SMS. Vous n'avez pas besoin de rendez-vous." } }
   ]
  }
 ]
@@ -81,6 +84,7 @@
     --max: 1100px;
   }
   * { box-sizing: border-box; margin: 0; padding: 0; }
+  [hidden] { display: none !important; }
   html { scroll-behavior: smooth; scroll-padding-top: 80px; }
   body { font-family: var(--body); color: var(--ink); background: var(--paper); line-height: 1.55; font-size: 18px; }
   h1, h2, h3 { font-family: var(--display); line-height: 1.05; letter-spacing: -.02em; text-wrap: balance; }
@@ -197,6 +201,48 @@
   form .btn { width: 100%; }
   .form-note { font-size: 13px; color: var(--muted); }
 
+  /* Formulaire de demande en etapes */
+  .contact .wrap.brief-wrap { grid-template-columns: .8fr 1.2fr; align-items: start; }
+  .contact-points { list-style: none; display: grid; gap: 14px; margin: 8px 0 28px; }
+  .contact-points li { display: flex; gap: 12px; align-items: flex-start; color: #dfe6ec; }
+  .contact-points svg { flex: none; color: var(--sun); margin-top: 4px; }
+  .brief { gap: 18px; }
+  .brief-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; font-size: 14px; font-weight: 700; color: var(--muted); }
+  .brief-bar { height: 6px; border-radius: 99px; background: var(--mist); overflow: hidden; }
+  .brief-bar i { display: block; height: 100%; width: 25%; background: var(--sun); border-radius: 99px; transition: width .3s; }
+  .brief fieldset { border: 0; display: grid; gap: 14px; min-width: 0; }
+  .brief fieldset[hidden] { display: none; }
+  .brief legend { font-family: var(--display); font-weight: 800; font-size: 24px; margin-bottom: 4px; padding: 0; }
+  .brief .row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .brief .opt { font-weight: 500; color: var(--muted); }
+  .brief textarea, .brief select { font: inherit; font-size: 16px; padding: 13px 14px; border-radius: 10px; border: 1px solid var(--line); width: 100%; background: var(--paper); color: var(--ink); }
+  .brief textarea { min-height: 96px; resize: vertical; }
+  .brief textarea.big { min-height: 170px; }
+  .brief input, .brief textarea { font-weight: 400; }
+  .brief ::placeholder { color: #8a96a1; }
+  .choices { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .choices.three { grid-template-columns: repeat(3, 1fr); }
+  .choice { position: relative; display: block; font-weight: 500; font-size: 15px; }
+  .choice input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+  .choice span { display: flex; align-items: center; gap: 8px; min-height: 48px; padding: 10px 12px; border: 1.5px solid var(--line); border-radius: 10px; cursor: pointer; line-height: 1.25; }
+  .choice span b { font-weight: 700; }
+  .choice input:checked + span { border-color: var(--ink); background: #fff8e1; box-shadow: inset 0 0 0 1px var(--ink); }
+  .choice input:focus-visible + span { outline: 3px solid var(--sun); outline-offset: 2px; }
+  .q { font-size: 14px; font-weight: 700; margin-bottom: -6px; }
+  .brief-nav { display: flex; gap: 10px; }
+  .brief-nav .btn { width: auto; flex: 1; }
+  .brief-nav .btn-back { flex: 0 0 auto; background: var(--mist); color: var(--ink); }
+  .brief-error { color: #b42318; font-size: 14px; font-weight: 700; min-height: 1px; }
+  .recap { background: var(--mist); border-radius: 12px; padding: 16px 18px; font-size: 15px; display: grid; gap: 4px; }
+  .recap b { font-weight: 700; }
+  .sent { text-align: center; display: grid; gap: 12px; justify-items: center; padding: 12px 0; }
+  .sent[hidden] { display: none; }
+  .sent h3 { font-size: 26px; }
+  .sent p { color: var(--muted); }
+  .sent .btn { width: auto; }
+  @media (max-width: 900px) { .contact .wrap.brief-wrap { grid-template-columns: 1fr; } }
+  @media (max-width: 520px) { .brief .row, .choices, .choices.three { grid-template-columns: 1fr; } }
+
   footer { padding: 28px 0; font-size: 14px; color: var(--muted); }
   footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px 32px; }
   footer a { color: var(--ink); }
@@ -279,7 +325,7 @@
     <div class="wrap">
       <h2>Simple comme 1, 2, 3</h2>
       <div class="steps">
-        <div class="step"><h3>Vous m'appelez</h3><p>5 minutes pour me parler de votre métier.</p></div>
+        <div class="step"><h3>Vous remplissez le formulaire</h3><p>2 minutes pour me parler de votre métier.</p></div>
         <div class="step"><h3>Je fais la maquette</h3><p>Vous recevez un lien vers votre futur site. Gratuit.</p></div>
         <div class="step"><h3>Il est en ligne</h3><p>Elle vous plaît ? Je m'occupe de tout le reste.</p></div>
       </div>
@@ -319,8 +365,9 @@
             <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6 9 17l-5-5"/></svg>Un site d'une page</li>
             <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6 9 17l-5-5"/></svg>Boutons Appeler et WhatsApp</li>
             <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6 9 17l-5-5"/></svg>Prêt en 3 jours</li>
+            <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6 9 17l-5-5"/></svg>2 séries de retouches</li>
           </ul>
-          <a class="btn btn-line" href="#contact">Choisir Essentiel</a>
+          <a class="btn btn-line" href="#contact" data-formule="Essentiel">Choisir Essentiel</a>
         </article>
         <article class="plan star">
           <span class="badge">Conseillé</span>
@@ -331,8 +378,9 @@
             <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6 9 17l-5-5"/></svg>Galerie de vos photos</li>
             <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6 9 17l-5-5"/></svg>Formulaire de devis</li>
             <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6 9 17l-5-5"/></svg>Textes écrits pour vous</li>
+            <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6 9 17l-5-5"/></svg>Prêt en 1 semaine, 3 séries de retouches</li>
           </ul>
-          <a class="btn btn-ink" href="#contact">Choisir Pro</a>
+          <a class="btn btn-ink" href="#contact" data-formule="Pro">Choisir Pro</a>
         </article>
         <article class="plan">
           <h3>Premium</h3>
@@ -343,11 +391,12 @@
             <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6 9 17l-5-5"/></svg>Prise de rendez-vous en ligne</li>
             <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6 9 17l-5-5"/></svg>Plusieurs pages pour Google</li>
             <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6 9 17l-5-5"/></svg>Boutique en ligne, paiement par carte</li>
+            <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6 9 17l-5-5"/></svg>Prêt en 2 semaines, 4 séries de retouches</li>
           </ul>
-          <a class="btn btn-line" href="#contact">Choisir Premium</a>
+          <a class="btn btn-line" href="#contact" data-formule="Premium">Choisir Premium</a>
         </article>
       </div>
-      <p class="prix-note">Le mois comprend le nom de domaine, l'hébergement et les modifications. Sans engagement.</p>
+      <p class="prix-note">Le mois comprend le nom de domaine, l'hébergement et les modifications. Sans engagement. Devis écrit et facture pour chaque site. <a href="cgv.html">Conditions de vente</a></p>
     </div>
   </section>
 
@@ -359,24 +408,114 @@
         <details><summary>Je n'ai pas de photos ni de textes, c'est un problème ?</summary><p>Non. Quelques photos prises avec votre téléphone suffisent. Les textes, je les écris pour vous.</p></details>
         <details><summary>Mon site sera-t-il visible sur Google ?</summary><p>Oui. Chaque site est préparé pour Google et déclaré à Google à la mise en ligne. Je vous aide aussi à créer votre fiche Google.</p></details>
         <details><summary>L'abonnement est obligatoire ?</summary><p>Il paie le nom de domaine, l'hébergement et les modifications, sans quoi le site n'est pas en ligne. Il est sans engagement, et le nom de domaine est à votre nom.</p></details>
+        <details><summary>Comment se passe le paiement ?</summary><p>Vous recevez d'abord un devis écrit. Vous payez seulement quand la maquette vous plaît, avant la mise en ligne, par virement. Vous recevez une facture à chaque paiement.</p></details>
+        <details><summary>Et si j'arrête l'abonnement ?</summary><p>Vous arrêtez quand vous voulez, par simple e-mail, avant la fin du mois en cours. Le nom de domaine est à votre nom, il reste à vous. Je vous envoie les fichiers de votre site et le code pour le transférer ailleurs.</p></details>
+        <details><summary>Tout se fait à distance ?</summary><p>Oui. Tout se passe par écrit : formulaire, e-mail, WhatsApp ou SMS. Vous n'avez pas besoin de rendez-vous.</p></details>
       </div>
     </div>
   </section>
 
   <section class="contact" id="contact">
-    <div class="wrap">
+    <div class="wrap brief-wrap">
       <div>
         <h2>Votre maquette gratuite</h2>
-        <p class="sub">Appelez-moi, ou laissez votre numéro : je vous rappelle.</p>
-        <a class="big-tel" href="tel:+33750089681">07 50 08 96 81</a>
+        <p class="sub">Répondez à quelques questions. 2 minutes, sans engagement.</p>
+        <ul class="contact-points">
+          <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6 9 17l-5-5"/></svg>Réponse sous 24 h, par écrit</li>
+          <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6 9 17l-5-5"/></svg>Votre maquette en 3 jours ouvrés</li>
+          <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6 9 17l-5-5"/></svg>Elle ne vous plaît pas : vous ne payez rien</li>
+          <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6 9 17l-5-5"/></svg>Devis écrit avant tout paiement</li>
+        </ul>
+        <p class="sub" style="font-size:16px;margin-bottom:6px">Vous préférez écrire directement ?</p>
         <a class="mail" href="mailto:contactlebonsitepro@gmail.com">contactlebonsitepro@gmail.com</a>
       </div>
-      <form id="contact-form">
-        <label for="f-nom">Votre nom<input id="f-nom" name="nom" required autocomplete="name"></label>
-        <label for="f-tel">Téléphone<input id="f-tel" name="tel" type="tel" required autocomplete="tel"></label>
-        <label for="f-metier">Votre métier et votre ville<input id="f-metier" name="metier" placeholder="Ex. : plombier à Orléans"></label>
-        <button class="btn btn-sun" type="submit">Recevoir ma maquette gratuite</button>
-        <p class="form-note">Le bouton ouvre votre messagerie avec la demande déjà remplie.</p>
+      <form id="contact-form" class="brief" novalidate>
+        <div>
+          <div class="brief-top"><span id="b-step">Étape 1 sur 4</span><span id="b-title">Votre entreprise</span></div>
+          <div class="brief-bar" aria-hidden="true"><i id="b-bar"></i></div>
+        </div>
+
+        <fieldset data-step="1">
+          <legend>Votre entreprise</legend>
+          <label for="f-entreprise">Nom de l'entreprise<input id="f-entreprise" name="entreprise" required autocomplete="organization" placeholder="Ex. : Plomberie Martin"></label>
+          <div class="row">
+            <label for="f-metier">Votre métier<input id="f-metier" name="metier" required placeholder="Ex. : plombier"></label>
+            <label for="f-ville">Votre ville<input id="f-ville" name="ville" required autocomplete="address-level2" placeholder="Ex. : Orléans"></label>
+          </div>
+          <label for="f-services">Vos principaux services <span class="opt">(facultatif)</span><input id="f-services" name="services" placeholder="Ex. : dépannage, salle de bain, chauffe-eau"></label>
+          <label for="f-actuel">Votre site ou page Facebook actuel <span class="opt">(si vous en avez un)</span><input id="f-actuel" name="actuel" placeholder="Ex. : facebook.com/plomberie-martin"></label>
+        </fieldset>
+
+        <fieldset data-step="2" hidden>
+          <legend>Votre projet</legend>
+          <label for="f-projet">Décrivez votre projet en quelques phrases<textarea id="f-projet" name="projet" required class="big" placeholder="Ex. : Je suis plombier, je travaille seul autour d'Orléans. Je veux que les gens trouvent mon numéro sur Google, voient mes chantiers en photos et me demandent un devis. Je n'ai pas de site aujourd'hui."></textarea></label>
+          <p class="form-note" style="margin-top:-6px">Pas besoin d'être technique : dites ce que vous voulez que le site fasse pour vous. Je vous conseille ensuite la bonne formule.</p>
+          <p class="q">Quelle formule vous intéresse ?</p>
+          <div class="choices">
+            <label class="choice"><input type="radio" name="formule" value="Essentiel (100 €)"><span><b>Essentiel</b> 100 €</span></label>
+            <label class="choice"><input type="radio" name="formule" value="Pro (300 €)"><span><b>Pro</b> 300 €</span></label>
+            <label class="choice"><input type="radio" name="formule" value="Premium (500 €)"><span><b>Premium</b> 500 €</span></label>
+            <label class="choice"><input type="radio" name="formule" value="Je ne sais pas encore" checked><span>Je ne sais pas encore</span></label>
+          </div>
+          <p class="q">Ce que vous voulez sur votre site <span class="opt">(plusieurs choix)</span></p>
+          <div class="choices">
+            <label class="choice"><input type="checkbox" name="options" value="Boutons Appeler et WhatsApp"><span>Appeler et WhatsApp</span></label>
+            <label class="choice"><input type="checkbox" name="options" value="Galerie de photos"><span>Galerie de photos</span></label>
+            <label class="choice"><input type="checkbox" name="options" value="Demande de devis"><span>Demande de devis</span></label>
+            <label class="choice"><input type="checkbox" name="options" value="Prise de rendez-vous"><span>Prise de rendez-vous</span></label>
+            <label class="choice"><input type="checkbox" name="options" value="Tarifs ou menu"><span>Tarifs ou menu</span></label>
+            <label class="choice"><input type="checkbox" name="options" value="Boutique en ligne"><span>Boutique en ligne</span></label>
+          </div>
+        </fieldset>
+
+        <fieldset data-step="3" hidden>
+          <legend>Ce que vous avez déjà</legend>
+          <p class="q">Un logo ?</p>
+          <div class="choices three">
+            <label class="choice"><input type="radio" name="logo" value="Oui"><span>Oui</span></label>
+            <label class="choice"><input type="radio" name="logo" value="Non, à créer"><span>Non, à créer</span></label>
+            <label class="choice"><input type="radio" name="logo" value="Pas besoin"><span>Pas besoin</span></label>
+          </div>
+          <p class="q">Des photos de votre travail ?</p>
+          <div class="choices three">
+            <label class="choice"><input type="radio" name="photos" value="Oui"><span>Oui</span></label>
+            <label class="choice"><input type="radio" name="photos" value="Quelques-unes"><span>Quelques-unes</span></label>
+            <label class="choice"><input type="radio" name="photos" value="Non"><span>Non</span></label>
+          </div>
+          <label for="f-gout">Des couleurs ou un site qui vous plaît ? <span class="opt">(facultatif)</span><textarea id="f-gout" name="gout" placeholder="Ex. : bleu et blanc, simple, comme le site de mon concurrent..."></textarea></label>
+        </fieldset>
+
+        <fieldset data-step="4" hidden>
+          <legend>Où vous envoyer la maquette</legend>
+          <div class="row">
+            <label for="f-nom">Votre nom<input id="f-nom" name="nom" required autocomplete="name"></label>
+            <label for="f-email">Votre e-mail<input id="f-email" name="email" type="email" required autocomplete="email"></label>
+          </div>
+          <label for="f-tel">Téléphone <span class="opt">(facultatif, pour WhatsApp ou SMS)</span><input id="f-tel" name="tel" type="tel" autocomplete="tel"></label>
+          <p class="q">Je vous réponds par</p>
+          <div class="choices three">
+            <label class="choice"><input type="radio" name="canal" value="E-mail" checked><span>E-mail</span></label>
+            <label class="choice"><input type="radio" name="canal" value="WhatsApp"><span>WhatsApp</span></label>
+            <label class="choice"><input type="radio" name="canal" value="SMS"><span>SMS</span></label>
+          </div>
+          <label for="f-message">Autre chose à me dire ? <span class="opt">(facultatif)</span><textarea id="f-message" name="message"></textarea></label>
+          <div class="recap" id="b-recap"></div>
+        </fieldset>
+
+        <p class="brief-error" id="b-error" role="alert"></p>
+        <div class="brief-nav">
+          <button class="btn btn-back" type="button" id="b-prev" hidden>Retour</button>
+          <button class="btn btn-sun" type="button" id="b-next">Continuer</button>
+          <button class="btn btn-sun" type="submit" id="b-send" hidden>Envoyer ma demande</button>
+        </div>
+        <p class="form-note" id="b-note">Vos réponses servent seulement à préparer votre maquette. <a href="mentions-legales.html">En savoir plus</a></p>
+
+        <div class="sent" id="b-sent" hidden>
+          <h3>Presque fini</h3>
+          <p>Votre messagerie s'est ouverte avec la demande remplie. Il reste à cliquer sur <b>Envoyer</b>.</p>
+          <p>Rien ne s'est ouvert ? Copiez la demande et envoyez-la à contactlebonsitepro@gmail.com.</p>
+          <button class="btn btn-ink" type="button" id="b-copy">Copier ma demande</button>
+        </div>
       </form>
     </div>
   </section>
@@ -385,23 +524,99 @@
 <footer>
   <div class="wrap">
     <span>Le Bon Site · Création de site internet à Orléans et partout en France</span>
-    <span><a href="mentions-legales.html">Mentions légales</a> · © <span id="year"></span> · Micro-entreprise · SIRET 131 417 503 00011 · TVA non applicable, art. 293 B du CGI</span>
+    <span><a href="mentions-legales.html">Mentions légales</a> · <a href="cgv.html">Conditions de vente</a> · © <span id="year"></span> · Micro-entreprise · SIRET 131 417 503 00011 · TVA non applicable, art. 293 B du CGI</span>
   </div>
 </footer>
 
 <div class="mobile-bar">
-  <a class="btn btn-ink" href="tel:+33750089681">Appeler</a>
+  <a class="btn btn-ink" href="mailto:contactlebonsitepro@gmail.com">Écrire</a>
   <a class="btn btn-sun" href="#contact">Maquette gratuite</a>
 </div>
 
 <script>
   document.getElementById("year").textContent = new Date().getFullYear();
-  document.getElementById("contact-form").addEventListener("submit", e => {
-    e.preventDefault();
-    const f = new FormData(e.target);
-    const body = `Nom : ${f.get("nom")}\nTéléphone : ${f.get("tel")}\nMétier et ville : ${f.get("metier")}`;
-    location.href = `mailto:contactlebonsitepro@gmail.com?subject=${encodeURIComponent("Demande de maquette : " + f.get("metier"))}&body=${encodeURIComponent(body)}`;
-  });
+  (() => {
+    const form = document.getElementById("contact-form");
+    const sets = [...form.querySelectorAll("fieldset")];
+    const titles = ["Votre entreprise", "Votre projet", "Ce que vous avez", "Vos coordonnées"];
+    const $ = id => document.getElementById(id);
+    let step = 0;
+
+    function show(n) {
+      step = n;
+      sets.forEach((s, i) => s.hidden = i !== n);
+      $("b-step").textContent = `Étape ${n + 1} sur ${sets.length}`;
+      $("b-title").textContent = titles[n];
+      $("b-bar").style.width = `${(n + 1) / sets.length * 100}%`;
+      $("b-prev").hidden = n === 0;
+      $("b-next").hidden = n === sets.length - 1;
+      $("b-send").hidden = n !== sets.length - 1;
+      $("b-error").textContent = "";
+      if (n === sets.length - 1) recap();
+    }
+    function valid(n) {
+      for (const el of sets[n].querySelectorAll("input[required], textarea[required]")) {
+        if (!el.value.trim() || !el.checkValidity()) {
+          $("b-error").textContent = el.type === "email" && el.value.trim() ? "Cette adresse e-mail ne semble pas complète." : "Merci de remplir : " + el.closest("label").firstChild.textContent.trim();
+          el.focus();
+          return false;
+        }
+      }
+      return true;
+    }
+    function data() {
+      const f = new FormData(form);
+      return {
+        entreprise: f.get("entreprise"), metier: f.get("metier"), ville: f.get("ville"), actuel: f.get("actuel"), services: f.get("services"),
+        projet: f.get("projet"), formule: f.get("formule"), options: f.getAll("options").join(", "),
+        logo: f.get("logo"), photos: f.get("photos"), gout: f.get("gout"),
+        nom: f.get("nom"), email: f.get("email"), tel: f.get("tel"), canal: f.get("canal"), message: f.get("message")
+      };
+    }
+    function text() {
+      const d = data();
+      return [
+        "Bonjour, je voudrais ma maquette gratuite.", "",
+        `Entreprise : ${d.entreprise}`, `Métier : ${d.metier}`, `Ville : ${d.ville}`,
+        `Services : ${d.services || "non précisé"}`, `Site ou page actuel : ${d.actuel || "aucun"}`, "",
+        "Mon projet :", d.projet, "",
+        `Formule : ${d.formule}`, `Je veux : ${d.options || "à voir ensemble"}`,
+        `Logo : ${d.logo || "non précisé"}`, `Photos : ${d.photos || "non précisé"}`,
+        `Goûts : ${d.gout || "rien de précis"}`, "",
+        `Nom : ${d.nom}`, `E-mail : ${d.email}`, `Téléphone : ${d.tel || "non donné"}`,
+        `Réponse par : ${d.canal}`, "", d.message ? `Message : ${d.message}` : ""
+      ].join("\n").trim();
+    }
+    function recap() {
+      const d = data();
+      const esc = s => String(s || "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+      $("b-recap").innerHTML = `<b>Votre demande</b><span>${esc(d.entreprise)}, ${esc(d.metier)} à ${esc(d.ville)}</span><span>Formule : ${esc(d.formule)}</span><span>${esc(d.options || "Options : à voir ensemble")}</span>`;
+    }
+
+    $("b-next").addEventListener("click", () => { if (valid(step)) show(step + 1); });
+    $("b-prev").addEventListener("click", () => show(step - 1));
+    form.addEventListener("keydown", e => {
+      if (e.key === "Enter" && e.target.tagName === "INPUT" && step < sets.length - 1) { e.preventDefault(); $("b-next").click(); }
+    });
+    form.addEventListener("submit", e => {
+      e.preventDefault();
+      if (!valid(step)) return;
+      const d = data();
+      location.href = `mailto:contactlebonsitepro@gmail.com?subject=${encodeURIComponent(`Demande de maquette : ${d.entreprise} (${d.metier}, ${d.ville})`)}&body=${encodeURIComponent(text())}`;
+      sets.forEach(s => s.hidden = true);
+      ["b-prev", "b-send", "b-note"].forEach(id => $(id).hidden = true);
+      $("b-sent").hidden = false;
+    });
+    $("b-copy").addEventListener("click", async () => {
+      try { await navigator.clipboard.writeText(text()); $("b-copy").textContent = "Demande copiée"; }
+      catch { $("b-copy").textContent = "Copie impossible, écrivez-moi directement"; }
+    });
+    document.querySelectorAll("[data-formule]").forEach(a => a.addEventListener("click", () => {
+      const r = form.querySelector(`input[name="formule"][value^="${a.dataset.formule}"]`);
+      if (r) r.checked = true;
+    }));
+    show(0);
+  })();
 </script>
 </body>
 </html>
