@@ -28,3 +28,19 @@
     document.getElementById('merci').hidden = false;
   });
   }
+
+  // Barre fixe en bas sur telephone (sauf page contact)
+  if (!document.getElementById('form')) {
+    const barre = document.createElement('div');
+    barre.className = 'barre-mobile';
+    barre.innerHTML = '<a class="btn btn-plein" href="contact.html">Me parler de votre besoin</a>';
+    document.body.appendChild(barre);
+    document.body.classList.add('avec-barre');
+    const appel = document.querySelector('.appel');
+    const maj = () => {
+      const bas = appel && appel.getBoundingClientRect().top < innerHeight;
+      barre.classList.toggle('visible', scrollY > 500 && !bas);
+    };
+    addEventListener('scroll', maj, { passive: true });
+    maj();
+  }

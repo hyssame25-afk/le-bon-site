@@ -320,3 +320,103 @@
   }
   nav a.btn[aria-current="page"] { color: var(--creme-clair); text-decoration: none; background: var(--prune-fonce); }
   footer { background: var(--prune-fonce); }
+
+  /* Barre fixe en bas, telephone */
+  .barre-mobile { display: none; }
+
+  /* ===== Telephone en priorite ===== */
+  @media (max-width: 600px) {
+    body { line-height: 1.6; -webkit-tap-highlight-color: transparent; }
+    .maquette { font-size: 12.5px; padding: 6px 12px; }
+    .maquette .pc { display: none; }
+    header .wrap { height: 64px; }
+    nav ul { top: 64px; }
+    .marque { width: 44px; }
+    .logo-txt { font-size: 23px; }
+    section, .pourqui { padding: 56px 0; }
+    .tete-gauche h2, .avant-apres h2, .titre-pourqui, .h2-sec, .outils h2, .valeurs h2, .tete h2 { font-size: 32px; }
+    .tete { margin-bottom: 32px; }
+
+    /* Accueil : la photo d'abord, moins haute */
+    .hero { padding: 16px 0 48px; }
+    .hero .wrap { gap: 22px; }
+    .hero-photo { order: -1; max-width: none; }
+    .hero-photo img { aspect-ratio: 16 / 11; max-height: none; border-radius: 150px 150px 20px 20px; object-position: 50% 60%; box-shadow: 0 20px 40px -26px rgba(109, 46, 70, .5); }
+    .hero h1 { font-size: 38px; margin: 10px 0 14px; }
+    .hero p.intro { margin-bottom: 24px; }
+    .hero .actions, .page-tete .actions { flex-direction: column; align-items: center; gap: 6px; }
+    .hero .actions .btn-contour, .page-tete .actions .btn-contour { width: auto; border: 0; padding: 10px 8px; text-decoration: underline; text-underline-offset: 5px; text-decoration-color: var(--poudre); }
+    .rassure { justify-content: center; margin-top: 20px; font-size: 14px; }
+
+    /* En-tete des pages */
+    .page-tete { padding: 28px 0 40px; }
+    .page-tete .wrap { gap: 24px; }
+    .page-tete h1 { font-size: 40px; margin-bottom: 10px; }
+    .page-tete img { aspect-ratio: 16 / 10; border-radius: 20px 90px 20px 20px; }
+    .fil { margin-bottom: 8px; }
+
+    /* Services : liste plus serree */
+    .liste-services li { padding: 18px 0; }
+    .liste-services h3 { font-size: 23px; margin-bottom: 2px; }
+    .liste-services p, .services-detail p { font-size: 15.5px; }
+
+    /* Avant / apres : images plus hautes */
+    .duo img { aspect-ratio: 3 / 4; border-radius: 18px; }
+    .avant-apres h2 { margin-bottom: 22px; }
+
+    /* Etapes : frise verticale */
+    .etapes-liste { gap: 0; }
+    .etape { padding: 0 0 26px 58px; }
+    .etape::before { width: 40px; height: 40px; font-size: 22px; }
+    .etape:not(:last-child)::after { content: ""; position: absolute; left: 19px; top: 44px; bottom: 4px; width: 2px; background: var(--poudre); }
+    .etape h3 { font-size: 23px; margin-bottom: 2px; padding-top: 4px; }
+    .etape p { font-size: 15.5px; }
+
+    /* Avantages */
+    .avantages { gap: 18px; margin-top: 32px; }
+    .avantages div { padding-top: 14px; }
+    .avantages h3 { font-size: 22px; }
+
+    /* Tarifs : on fait glisser les formules */
+    .tarifs .grille { display: flex; max-width: none; gap: 14px; overflow-x: auto; scroll-snap-type: x mandatory; margin: 0 -16px; padding: 4px 16px 18px; scrollbar-width: none; }
+    .tarifs .grille::-webkit-scrollbar { display: none; }
+    .tarifs .formule { flex: 0 0 84%; scroll-snap-align: center; padding: 26px 22px; }
+    .glisser { display: block; text-align: center; font-size: 14px; color: var(--doux); margin-top: 4px; }
+    .compris { grid-template-columns: 1fr 1fr; }
+    .compris div { padding: 18px 12px; border-bottom: 1px solid var(--ligne); }
+    .compris div:nth-child(odd) { border-right: 1px solid var(--ligne); }
+    .compris div:nth-last-child(-n+2) { border-bottom: 0; }
+    .compris strong { font-size: 21px; }
+    .compris span { font-size: 14.5px; line-height: 1.45; display: block; }
+
+    /* Valeurs, outils */
+    .valeurs .wrap, .outils { gap: 26px; }
+    .valeurs img, .outils img { aspect-ratio: 16 / 10; }
+    .val { margin-bottom: 18px; }
+
+    /* Formulaire : cases en 2 colonnes, plus faciles a toucher */
+    #taches { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    #taches label { border-radius: 14px; padding: 11px 10px; font-size: 14.5px; line-height: 1.25; }
+    .choix label { padding: 11px 14px; }
+    input, textarea, select { padding: 14px; }
+    form .btn { padding: 17px; font-size: 17px; }
+
+    /* FAQ */
+    summary { font-size: 20px; padding: 18px 36px 18px 0; }
+    summary::after { top: 13px; }
+
+    /* Bandeau final et pied de page */
+    .appel { padding: 52px 0; }
+    .appel h2 { font-size: 34px; }
+    .appel .btn { width: 100%; }
+    footer { padding: 40px 0 28px; }
+    footer .liens { display: grid; grid-template-columns: 1fr 1fr; gap: 4px 20px; width: 100%; }
+    footer .liens a { padding: 8px 0; font-size: 16px; }
+
+    /* Barre fixe en bas */
+    .barre-mobile { display: block; position: fixed; left: 0; right: 0; bottom: 0; z-index: 50; padding: 10px 16px calc(10px + env(safe-area-inset-bottom)); background: rgba(248, 243, 234, .96); backdrop-filter: blur(8px); border-top: 1px solid var(--ligne); transform: translateY(110%); transition: transform .25s; }
+    .barre-mobile.visible { transform: none; }
+    .barre-mobile .btn { width: 100%; padding: 14px; }
+    body.avec-barre { padding-bottom: 76px; }
+  }
+  @media (min-width: 601px) { .glisser { display: none; } }
