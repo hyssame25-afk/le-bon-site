@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta name="robots" content="noindex, nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Contact | Mervé Assistance</title>
+<meta name="description" content="Contactez Mervé Assistance : réponse sous 24 h ouvrées, premier échange gratuit.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 40 40%27%3E%3Cpath d=%27M20 4 36 20 20 36 4 20Z%27 fill=%27%23ece2d0%27 stroke=%27%236d2e46%27 stroke-width=%274%27 stroke-linejoin=%27round%27/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Nunito:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=2">
+</head>
+<body>
+
+<div class="maquette">Maquette proposée par Le Bon Site. Textes et photos sont des exemples, à valider ensemble.</div>
+
+<header>
+  <div class="wrap">
+    <a class="logo" href="index.html" aria-label="Mervé Assistance, accueil">
+      <svg class="marque" viewBox="54 9 192 122" aria-hidden="true"><path d="M60 70 115 15 170 70 115 125Z" fill="none" stroke="#a26769" stroke-width="7" stroke-linejoin="round"/><path d="M130 70 185 15 240 70 185 125Z" fill="none" stroke="#a26769" stroke-width="7" stroke-linejoin="round"/><path d="M95 70 150 15 205 70 150 125Z" fill="#ece2d0" stroke="#6d2e46" stroke-width="8" stroke-linejoin="round"/></svg><span class="logo-txt">MERVÉ<small>Assistance</small></span>
+    </a>
+    <nav>
+      <button class="menu-btn" aria-label="Ouvrir le menu" aria-expanded="false"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+      <ul>
+        <li><a href="services.html">Services</a></li>
+        <li><a href="tarifs.html">Tarifs</a></li>
+        <li><a href="a-propos.html">À propos</a></li>
+        <li><a class="btn btn-plein" href="contact.html" aria-current="page">Me contacter</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="contact" style="padding-top:56px">
+    <div class="wrap">
+      <div class="gauche">
+        <p class="fil"><a href="index.html">Accueil</a> / Contact</p>
+        <h1 style="font-size:clamp(40px,5vw,58px);margin-bottom:16px">Me contacter</h1>
+        <p>Dites-moi ce qui vous prend du temps. Laissez votre e-mail ou votre numéro.</p>
+        <ul>
+          <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Réponse sous 24 h ouvrées</li>
+          <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Premier échange gratuit, par écrit ou au moment qui vous arrange</li>
+          <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Devis gratuit et sans engagement</li>
+          <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Partout en France, 100 % à distance</li>
+        </ul>
+      </div>
+
+      <form id="form" novalidate>
+        <div id="champs-form">
+          <div class="champs">
+            <div class="plein"><label for="nom">Votre nom</label><input id="nom" name="nom" autocomplete="name" required placeholder="Ex. : Claire Martin"></div>
+            <div><label for="email">E-mail <small>(ou téléphone)</small></label><input id="email" name="email" type="email" autocomplete="email" placeholder="vous@exemple.fr"></div>
+            <div><label for="tel">Téléphone <small>(ou e-mail)</small></label><input id="tel" name="tel" type="tel" autocomplete="tel" placeholder="06 00 00 00 00"></div>
+            <div class="plein">
+              <label>De quoi avez-vous besoin ? <small>(facultatif)</small></label>
+              <div class="choix" id="taches">
+                <label><input type="checkbox" value="E-mails et agenda"> E-mails et agenda</label>
+                <label><input type="checkbox" value="Devis et factures"> Devis et factures</label>
+                <label><input type="checkbox" value="Courriers"> Courriers</label>
+                <label><input type="checkbox" value="Classement"> Classement</label>
+                <label><input type="checkbox" value="Préparation comptable"> Préparation comptable</label>
+                <label><input type="checkbox" value="Démarches en ligne"> Démarches en ligne</label>
+              </div>
+            </div>
+            <div class="plein"><label for="message">Votre message</label><textarea id="message" name="message" required placeholder="Ex. : je suis plombier, je n'ai plus le temps de faire mes factures et mes relances."></textarea></div>
+            <div class="plein">
+              <label>Comment préférez-vous être recontacté ?</label>
+              <div class="choix">
+                <label><input type="radio" name="moyen" value="Par e-mail" checked> Par e-mail</label>
+                <label><input type="radio" name="moyen" value="Par téléphone"> Par téléphone</label>
+                <label><input type="radio" name="moyen" value="Par SMS"> Par SMS</label>
+              </div>
+            </div>
+            <div class="plein"><label for="dispo">Vos disponibilités <small>(facultatif)</small></label><input id="dispo" name="dispo" placeholder="Ex. : en semaine après 17 h"></div>
+          </div>
+          <p class="erreur" id="erreur" hidden></p>
+          <button class="btn btn-plein" type="submit">Envoyer mon message</button>
+          <p class="rgpd">Vos informations servent uniquement à vous répondre. Elles ne sont jamais revendues.</p>
+        </div>
+        <div class="merci" id="merci" hidden>
+          <h3>Merci pour votre message</h3>
+          <p>Votre messagerie s'est ouverte avec votre message prêt. Il ne reste qu'à cliquer sur Envoyer. Je vous réponds sous 24 h ouvrées.</p>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <section class="faq court">
+    <div class="wrap">
+      <h2 class="h2-sec" style="text-align:center">Questions fréquentes</h2>
+      <div class="faq-liste">
+        <details><summary>Comment travaille-t-on à distance&nbsp;?</summary><p>Par e-mail, par message et avec des dossiers partagés en ligne. Aucun déplacement.</p></details>
+        <details><summary>Mes documents sont-ils en sécurité&nbsp;?</summary><p>Oui. Elles restent confidentielles et ne servent qu'à votre mission.</p></details>
+        <details><summary>Et la facture électronique obligatoire&nbsp;?</summary><p>Depuis septembre 2026, toutes les entreprises doivent pouvoir les recevoir. En septembre 2027, les petites entreprises devront aussi les envoyer. Je vous aide à vous préparer.</p></details>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div>
+      <div class="logo"><svg class="marque" viewBox="54 9 192 122" aria-hidden="true"><path d="M60 70 115 15 170 70 115 125Z" fill="none" stroke="#a26769" stroke-width="7" stroke-linejoin="round"/><path d="M130 70 185 15 240 70 185 125Z" fill="none" stroke="#a26769" stroke-width="7" stroke-linejoin="round"/><path d="M95 70 150 15 205 70 150 125Z" fill="#ece2d0" stroke="#ece2d0" stroke-width="8" stroke-linejoin="round"/></svg><span class="logo-txt">MERVÉ<small>Assistance</small></span></div>
+      <p style="margin-top:14px">Fleury-les-Aubrais (45) · 100 % à distance</p>
+    </div>
+    <div class="liens">
+      <a href="services.html">Services</a>
+      <a href="tarifs.html">Tarifs</a>
+      <a href="a-propos.html">À propos</a>
+      <a href="contact.html">Contact</a>
+      <a href="mentions-legales.html">Mentions légales</a>
+    </div>
+  </div>
+</footer>
+
+<script src="script.js?v=2"></script>
+</body>
+</html>
