@@ -6,19 +6,29 @@
 <meta name="robots" content="noindex, nofollow">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Commissioner:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/style.css?v=7">
-<script src="assets/data.js?v=7"></script>
+<link href="https://fonts.googleapis.com/css2?family=Commissioner:wght@300;400;500;600&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css?v=8">
+<script src="assets/data.js?v=8"></script>
 <title>Maison Wafa | Décoration marocaine, bien-être et bijoux</title>
 <meta name="description" content="Décoration marocaine faite main, art de la table, paniers, textile, bien-être (argan, henné, ghassoul) et bijoux. L'artisanat de tout le Maroc, livré chez vous.">
 </head>
 <body data-page="accueil">
 <main>
-  <div class="mosaic" id="mosaic"></div>
+  <section class="hero" id="hero">
+    <div class="wrap">
+      <h1>Le charme du Maroc, <i>l'élégance au quotidien.</i></h1>
+      <p>Décoration, bijoux et rituels de bien-être, choisis par Wafa chez les artisans du Maroc.</p>
+      <div class="btns"><a class="btn" href="boutique.html">Découvrir l'e-shop</a><a class="btn ghost" href="a-propos.html">Notre histoire</a></div>
+    </div>
+  </section>
 
   <section class="reassure"><div class="wrap" id="reassure"></div></section>
 
   <section>
+    <div class="wrap univers" id="univers"></div>
+  </section>
+
+  <section style="padding-top:0">
     <div class="wrap">
       <div class="row-head"><h2>Nouveautés</h2><div class="arrows"><button data-scroll="new" data-d="-1" aria-label="Précédent">‹</button><button data-scroll="new" data-d="1" aria-label="Suivant">›</button></div></div>
       <div class="row-scroll" id="new"></div>
@@ -30,62 +40,52 @@
     <div class="wrap story">
       <div class="art" id="storyArt"></div>
       <div>
-        <div class="kicker">Notre histoire</div>
-        <h2>Une passion devenue une boutique</h2>
-        <p>Depuis toujours, j'aime la décoration : chiner, assortir les matières, trouver l'objet qui change une pièce. Les intérieurs marocains m'ont toujours fait rêver, avec leurs teintes douces et leurs objets faits main.</p>
-        <p>Chaque objet est choisi un par un, pour sa beauté, sa qualité et le savoir-faire de l'artisan qui l'a fabriqué.</p>
-        <p class="quote">« Des objets simples et beaux, qui racontent une histoire. »</p>
-        <a class="btn" href="a-propos.html" style="margin-top:12px">Lire la suite</a>
+        <h2>Le Maroc de mon enfance, chez vous</h2>
+        <p>J'ai grandi entre Lyon et Fès, dans la maison de ma grand-mère : le thé à la menthe sur la terrasse, les zelliges froids sous les pieds nus, les tapis qu'on battait au printemps.</p>
+        <p>Aujourd'hui, je pars au Maroc plusieurs fois par an. Je vais de souk en atelier, je rencontre les artisans et je choisis chaque pièce sur place.</p>
+        <a class="btn" href="a-propos.html" style="margin-top:12px">Lire mon histoire</a>
       </div>
     </div>
   </section>
 
   <section>
     <div class="wrap">
-      <div class="row-head"><h2>Bien-être et hammam</h2><a href="boutique.html?cat=bienetre">Tout voir</a></div>
-      <div class="grid" id="wellness"></div>
-    </div>
-  </section>
-
-  <section style="background:var(--white)">
-    <div class="wrap">
-      <div class="title"><h2>Le Maroc, région par région</h2><p>Chaque région a son savoir-faire. Nos pièces viennent de tout le pays.</p></div>
+      <div class="row-head"><h2>Le Maroc, région par région</h2><a href="regions.html">Les 12 régions</a></div>
       <div class="reg" id="regions"></div>
-      <div class="more"><a class="btn" href="regions.html">Voir les 12 régions</a></div>
-    </div>
-  </section>
-
-  <section>
-    <div class="wrap">
-      <div class="row-head"><h2>Bijoux</h2><div class="arrows"><button data-scroll="jewels" data-d="-1" aria-label="Précédent">‹</button><button data-scroll="jewels" data-d="1" aria-label="Suivant">›</button></div></div>
-      <div class="row-scroll" id="jewels"></div>
-      <div class="more"><a class="btn" href="boutique.html?cat=bijoux">Tous les bijoux</a></div>
     </div>
   </section>
 
   <section style="background:var(--bg-2)">
-    <div class="wrap">
-      <div class="title"><h2>Nos engagements</h2></div>
-      <div class="eng">
-        <div><h3>Artisanat fait main</h3><svg width="90" height="90" viewBox="0 0 64 64" fill="currentColor" aria-hidden="true"><circle cx="32" cy="10" r="3.5"/><path d="M32 13C28 24 18 36 11 44h42C46 36 36 24 32 13z"/><path d="M5 46h54v2c0 5-8 8-27 8S5 53 5 48z"/><path d="M19 36h26" stroke="var(--bg-2)" stroke-width="2.4"/></svg><p>La fiche de chaque article dit si la pièce est faite par un artisan.</p></div>
-        <div><h3>Paiement sécurisé</h3><svg width="90" height="90" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="26" fill="currentColor"/><path d="M38 22a11 11 0 1 0 0 20M20 29h14M20 35h14" fill="none" stroke="var(--bg-2)" stroke-width="2.6" stroke-linecap="round"/></svg><p>Par carte ou par virement.</p></div>
-        <div><h3>Livraison en colis</h3><svg width="90" height="90" viewBox="0 0 64 64" fill="currentColor" aria-hidden="true"><path d="M32 6 56 18v28L32 58 8 46V18z"/><path d="M8 18l24 12 24-12M32 30v28M20 12l24 12" fill="none" stroke="var(--bg-2)" stroke-width="2.4"/></svg><p>Emballé avec soin, prêt à offrir.</p></div>
-        <div><h3>Retour sous 14 jours</h3><svg width="90" height="90" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="26" fill="currentColor"/><path d="M27 21l-8 8 8 8M19 29h15a9 9 0 0 1 0 18h-5" fill="none" stroke="var(--bg-2)" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg><p><a href="livraison-retours.html#retours">Comment faire</a></p></div>
+    <div class="wrap clear">
+      <div>
+        <h2>Livraison, retours et paiement, en clair</h2>
+        <p>Une question avant de commander ? <a href="contact.html">Écrivez-nous</a>, Wafa vous répond elle-même sous 24 h.</p>
       </div>
+      <dl id="clear"></dl>
     </div>
   </section>
 </main>
-<script src="assets/app.js?v=7"></script>
+<script src="assets/app.js?v=8"></script>
 <script>
-const TILES = [["deco", "1505576391880-b3f9d713dc4f", "big"], ["bijoux", "1783541507490-edb026e2a961", ""], ["vaisselle", "1553523292-1140e57d4f87", ""], ["paniers", "1659520709425-31b547254b59", ""], ["textiles", "1682421938316-4b186e25174c", ""], ["bienetre", "1740744931699-11d1db68c0d4", "wide"]];
-$("#mosaic").innerHTML = TILES.map(([k, id, size], i) => `<a class="tile ${size}" href="boutique.html?cat=${k}">${img(id, NAMES[k], size === "wide" ? 1800 : size ? 1400 : 800, size === "wide" ? 700 : 900, i > 1)}<span>${NAMES[k]}${size === "wide" ? "<small>Huile d'argan, henné, ghassoul, eau de rose</small>" : ""}</span></a>`).join("");
-$("#reassure").innerHTML = [[ICON.truck, "Livraison offerte", `dès ${FREE_FROM} € d'achat`], [ICON.lock, "Paiement sécurisé", "carte ou virement"], [ICON.back, "Retours 14 jours", "simple et rapide"], [ICON.gift, "Emballage soigné", "prêt à offrir"]].map(([i, b, s]) => `<div>${i}<p><b>${b}</b><span>${s}</span></p></div>`).join("");
+const UNIV = [
+  ["deco", "1544234674-d099c6efdb0d", "Décoration et art de vivre", "Tapis, céramique, lanternes et paniers"],
+  ["bijoux", "1783541507490-edb026e2a961", "Bijoux et accessoires", "Bijoux fins, sacs et babouches en cuir"],
+  ["bienetre", "1740744931699-11d1db68c0d4", "Rituels et bien-être", "Savon noir, huile d'argan, ghassoul, eau de rose"],
+];
+$("#hero").insertAdjacentHTML("afterbegin", img("1565020244281-fe53df7df170", "Patio d'un riad marocain aux murs ocre", 2000, 1200, false));
+$("#univers").innerHTML = UNIV.map(([k, id, t, s], i) => `<a href="boutique.html?cat=${k}">${img(id, t, i ? 900 : 1200, i ? 600 : 1300)}<div><h2>${t}</h2><p>${s}</p><span>Découvrir</span></div></a>`).join("");
+$("#reassure").innerHTML = [[ICON.truck, `Livraison offerte dès ${FREE_FROM} €`, `sinon dès ${euro(SHIPPING[0].price)} en point relais`], [ICON.gift, "Expédié sous 48 h", "emballé à la main"], [ICON.back, "Retours sous 14 jours", "simple et rapide"], [ICON.lock, "Carte ou virement", "paiement sécurisé"]].map(([i, b, s]) => `<div>${i}<p><b>${b}</b><span>${s}</span></p></div>`).join("");
 const news = [...PRODUCTS.filter(p => p.isNew || p.tag === "Nouveau"), ...PRODUCTS.filter(p => !(p.isNew || p.tag === "Nouveau") && p.cat !== "bijoux")].slice(0, 8);
 $("#new").innerHTML = news.map(card).join("");
-$("#wellness").innerHTML = PRODUCTS.filter(p => p.cat === "bienetre").slice(0, 4).map(card).join("");
-$("#jewels").innerHTML = PRODUCTS.filter(p => p.cat === "bijoux").map(card).join("");
 $("#storyArt").innerHTML = img("1621846323386-a60faf26f962", "Mains d'artisan travaillant l'argile", 900, 1125);
 $("#regions").innerHTML = REGIONS.slice(0, 4).map(([n, t, q]) => `<a href="${q ? "boutique.html?q=" + encodeURIComponent(q) : "regions.html"}"><h3>${n}</h3><p>${t}</p>${q ? '<span class="go">Voir les pièces</span>' : ""}</a>`).join("");
+$("#clear").innerHTML = [
+  ["Livraison", SHIPPING.map(x => `${x.name} : <b>${euro(x.price)}</b> (${x.delay})`).join("<br>") + `<br><b>Offerte dès ${FREE_FROM} €</b> d'achat`],
+  ["Expédition", "Sous 48 h ouvrées, chaque colis est emballé à la main"],
+  ["Retours", `14 jours après réception pour changer d'avis. <a href="livraison-retours.html#retours">Comment faire</a>`],
+  ["Paiement", "Carte bancaire (CB, Visa, Mastercard) ou virement. Paiement sécurisé."],
+  ["Contact", `<a href="contact.html">Formulaire de contact</a>, réponse sous 24 h. <a href="legal.html">Mentions légales</a>`],
+].map(([t, d]) => `<dt>${t}</dt><dd>${d}</dd>`).join("");
 $$("[data-scroll]").forEach(b => b.addEventListener("click", () => { const r = $("#" + b.dataset.scroll); r.scrollBy({ left: b.dataset.d * r.clientWidth * .75, behavior: "smooth" }); }));
 </script>
 </body>

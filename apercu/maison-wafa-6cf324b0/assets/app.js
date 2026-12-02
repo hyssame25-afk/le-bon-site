@@ -19,6 +19,7 @@ const ICON = {
   truck: `<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="M2 6h12v10H2zM14 10h4l3 3v3h-7"/><circle cx="6" cy="18" r="1.8"/><circle cx="17" cy="18" r="1.8"/></svg>`,
   lock: `<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="1"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>`,
   back: `<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="M9 6 4 11l5 5"/><path d="M4 11h11a5 5 0 0 1 0 10h-3"/></svg>`,
+  mail: `<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="M3 6h18v12H3z"/><path d="M3 6l9 7 9-7"/></svg>`,
   gift: `<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="M3 9h18v4H3zM5 13h14v8H5zM12 9v12"/><path d="M12 9c-2-4-6-4-6-1.5S10 9 12 9zm0 0c2-4 6-4 6-1.5S14 9 12 9z"/></svg>`,
 };
 
@@ -278,6 +279,7 @@ function renderDrawer() {
   $("#foot").innerHTML = `<div class="total"><span>Sous-total</span><span>${euro(sub)}</span></div>
     <small style="color:var(--muted);font-family:Commissioner,sans-serif;font-size:12px">Frais de livraison calculés à l'étape suivante.</small>
     <a class="btn btn-dark" href="commande.html">Commander</a>
+    <small class="foot-trust">Paiement sécurisé par carte ou virement. Retours sous 14 jours.</small>
     <a class="btn" href="panier.html">Voir le panier</a>`;
 }
 function openDrawer(o) {

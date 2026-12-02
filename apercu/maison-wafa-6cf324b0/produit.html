@@ -6,9 +6,9 @@
 <meta name="robots" content="noindex, nofollow">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Commissioner:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/style.css?v=7">
-<script src="assets/data.js?v=7"></script>
+<link href="https://fonts.googleapis.com/css2?family=Commissioner:wght@300;400;500;600&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css?v=8">
+<script src="assets/data.js?v=8"></script>
 <title>Article | Maison Wafa</title>
 </head>
 <body data-page="produit">
@@ -24,7 +24,7 @@
     <div class="row-scroll" id="recent"></div>
   </section>
 </main>
-<script src="assets/app.js?v=7"></script>
+<script src="assets/app.js?v=8"></script>
 <script>
 const p = byId(param("id")) || PRODUCTS[0];
 const out = p.tag === "Épuisé" || p.stock === "0";
@@ -74,9 +74,10 @@ $("#product").innerHTML = `<div class="product">
       <button class="fav-big" data-fav="${p.id}" aria-pressed="${isFav(p.id)}" aria-label="Ajouter aux favoris">${ICON.heart(20)}</button>
     </div>
     <div class="mini-trust">
-      <div>${ICON.truck} Livraison offerte dès ${FREE_FROM} €, sinon à partir de ${euro(SHIPPING[0].price)}</div>
-      <div>${ICON.lock} Paiement sécurisé par carte ou par virement</div>
-      <div>${ICON.back} Retour possible sous 14 jours</div>
+      <div>${ICON.truck} <span>Point relais ${euro(SHIPPING[0].price)}, domicile ${euro(SHIPPING[1].price)}. <b>Offerte dès ${FREE_FROM} €</b></span></div>
+      <div>${ICON.lock} <span>Carte bancaire (CB, Visa, Mastercard) ou virement, paiement sécurisé</span></div>
+      <div>${ICON.back} <span>14 jours pour changer d'avis. <a href="livraison-retours.html#retours">Comment faire</a></span></div>
+      <div>${ICON.mail} <span>Une question ? <a href="contact.html?sujet=${encodeURIComponent(p.name)}">Wafa vous répond sous 24 h</a></span></div>
     </div>
     <div class="acc">
       <details open><summary>L'histoire de cette pièce</summary><div class="story-p">${story(p)}</div></details>
