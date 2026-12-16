@@ -71,6 +71,7 @@ const mark = (text, q) => {
 // ---------- Carte produit ----------
 const spec = (p, k) => ((p.specs || []).find(s => s[0] === k) || [])[1] || "";
 const matLine = p => {
+  if (p.notes) return p.notes[2];
   const m = spec(p, "Matière") || spec(p, "Composition"), o = spec(p, "Origine");
   return [m, o && o !== "Maroc" ? o : ""].filter(Boolean).join(", ");
 };
@@ -86,6 +87,12 @@ const card = p => `<article class="card">
   ${p.tag === "Épuisé" ? "" : `<button class="quick" data-add="${p.id}">Ajouter au panier</button>`}
 </article>`;
 
+// ---------- Avis clients (aucun faux avis : la liste part vide) ----------
+const getAvis = id => store.get("mw_avis", []).filter(a => !id || a.id === id);
+const addAvis = a => store.set("mw_avis", [a, ...store.get("mw_avis", [])]);
+const stars = n => `<span class="stars" role="img" aria-label="${n} sur 5">${"★".repeat(n)}<i>${"★".repeat(5 - n)}</i></span>`;
+const avisCard = (a, link) => `<article class="avis-card">${stars(a.n)}<p>${esc(a.txt)}</p><small>${esc(a.nom)}, ${new Date(a.d).toLocaleDateString("fr-FR", { month: "long", year: "numeric" })}${link && byId(a.id) ? ` · <a href="produit.html?id=${a.id}">${esc(byId(a.id).name)}</a>` : ""}</small></article>`;
+
 // ---------- En-tete ----------
 const NAV = [
   ["boutique.html", "E-shop", "boutique"],
@@ -94,6 +101,7 @@ const NAV = [
   ["boutique.html?cat=paniers", "Paniers", "paniers"],
   ["boutique.html?cat=textiles", "Textile", "textiles"],
   ["boutique.html?cat=bienetre", "Bien-être", "bienetre"],
+  ["boutique.html?cat=parfums", "Parfums", "parfums"],
   ["boutique.html?cat=bijoux", "Bijoux", "bijoux"],
   ["regions.html", "Le Maroc", "regions"],
   ["a-propos.html", "À propos", "apropos"],
@@ -212,7 +220,7 @@ function buildFooter() {
     <div class="foot-cols">
       <div>
         <div class="name">MAISON WAFA</div>
-        <div class="tagline">Décoration marocaine, bien-être et bijoux</div>
+        <div class="tagline">Décoration marocaine, bien-être, parfums et bijoux</div>
         <p>Des pièces choisies une par une, auprès d'artisans de tout le Maroc.</p>
         <div class="pay-icons"><span>CB</span><span>Visa</span><span>Mastercard</span><span>Virement</span></div>
       </div>
@@ -249,7 +257,7 @@ const shipBar = sub => {
 };
 
 // "A associer avec" : 3 articles qui vont avec le dernier article ajoute
-const COMPL = { vaisselle: ["vaisselle", "epicerie"], deco: ["textiles", "deco"], paniers: ["textiles", "deco"], textiles: ["deco", "paniers"], cuir: ["cuir", "textiles"], bienetre: ["bienetre", "textiles"], epicerie: ["vaisselle", "epicerie"], bijoux: ["bijoux"] };
+const COMPL = { vaisselle: ["vaisselle", "epicerie"], deco: ["textiles", "deco"], paniers: ["textiles", "deco"], textiles: ["deco", "paniers"], cuir: ["cuir", "textiles"], bienetre: ["bienetre", "textiles"], epicerie: ["vaisselle", "epicerie"], bijoux: ["bijoux", "parfums"], parfums: ["parfums", "bienetre"] };
 const pairs = (c, sub) => {
   const last = byId(c[c.length - 1].id), inCart = new Set(c.map(l => +l.id)), aim = Math.max(FREE_FROM - sub, 15);
   return (COMPL[last.cat] || [last.cat]).flatMap((cat, i) => PRODUCTS

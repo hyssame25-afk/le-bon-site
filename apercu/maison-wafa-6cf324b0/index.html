@@ -7,8 +7,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Commissioner:wght@300;400;500;600&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/style.css?v=8">
-<script src="assets/data.js?v=8"></script>
+<link rel="stylesheet" href="assets/style.css?v=10">
+<script src="assets/data.js?v=10"></script>
 <title>Maison Wafa | Décoration marocaine, bien-être et bijoux</title>
 <meta name="description" content="Décoration marocaine faite main, art de la table, paniers, textile, bien-être (argan, henné, ghassoul) et bijoux. L'artisanat de tout le Maroc, livré chez vous.">
 </head>
@@ -17,7 +17,7 @@
   <section class="hero" id="hero">
     <div class="wrap">
       <h1>Le charme du Maroc, <i>l'élégance au quotidien.</i></h1>
-      <p>Décoration, bijoux et rituels de bien-être, choisis par Wafa chez les artisans du Maroc.</p>
+      <p>Décoration, bijoux et rituels de bien-être, choisis au fil de nos voyages dans tout le Maroc.</p>
       <div class="btns"><a class="btn" href="boutique.html">Découvrir l'e-shop</a><a class="btn ghost" href="a-propos.html">Notre histoire</a></div>
     </div>
   </section>
@@ -26,6 +26,10 @@
 
   <section>
     <div class="wrap univers" id="univers"></div>
+  </section>
+
+  <section style="padding-top:0">
+    <div class="wrap mois" id="mois"></div>
   </section>
 
   <section style="padding-top:0">
@@ -40,9 +44,9 @@
     <div class="wrap story">
       <div class="art" id="storyArt"></div>
       <div>
-        <h2>Le Maroc de mon enfance, chez vous</h2>
-        <p>J'ai grandi entre Lyon et Fès, dans la maison de ma grand-mère : le thé à la menthe sur la terrasse, les zelliges froids sous les pieds nus, les tapis qu'on battait au printemps.</p>
-        <p>Aujourd'hui, je pars au Maroc plusieurs fois par an. Je vais de souk en atelier, je rencontre les artisans et je choisis chaque pièce sur place.</p>
+        <h2>Au détour de mes voyages au Maroc</h2>
+        <p>J'ai parcouru toutes les régions du Maroc, des plus touristiques aux plus éloignées, jusqu'aux villages proches des frontières.</p>
+        <p>À chaque voyage, je suis revenue un peu plus passionnée par le peuple marocain, sa culture et sa générosité. Maison Wafa est née de là.</p>
         <a class="btn" href="a-propos.html" style="margin-top:12px">Lire mon histoire</a>
       </div>
     </div>
@@ -55,17 +59,21 @@
     </div>
   </section>
 
+  <section style="background:var(--white)" id="avis">
+    <div class="wrap avis" id="avisBox"></div>
+  </section>
+
   <section style="background:var(--bg-2)">
     <div class="wrap clear">
       <div>
         <h2>Livraison, retours et paiement, en clair</h2>
-        <p>Une question avant de commander ? <a href="contact.html">Écrivez-nous</a>, Wafa vous répond elle-même sous 24 h.</p>
+        <p>Une question avant de commander ? <a href="contact.html">Écrivez-nous</a>, nous vous répondons sous 24 h.</p>
       </div>
       <dl id="clear"></dl>
     </div>
   </section>
 </main>
-<script src="assets/app.js?v=8"></script>
+<script src="assets/app.js?v=10"></script>
 <script>
 const UNIV = [
   ["deco", "1544234674-d099c6efdb0d", "Décoration et art de vivre", "Tapis, céramique, lanternes et paniers"],
@@ -75,10 +83,16 @@ const UNIV = [
 $("#hero").insertAdjacentHTML("afterbegin", img("1565020244281-fe53df7df170", "Patio d'un riad marocain aux murs ocre", 2000, 1200, false));
 $("#univers").innerHTML = UNIV.map(([k, id, t, s], i) => `<a href="boutique.html?cat=${k}">${img(id, t, i ? 900 : 1200, i ? 600 : 1300)}<div><h2>${t}</h2><p>${s}</p><span>Découvrir</span></div></a>`).join("");
 $("#reassure").innerHTML = [[ICON.truck, `Livraison offerte dès ${FREE_FROM} €`, `sinon dès ${euro(SHIPPING[0].price)} en point relais`], [ICON.gift, "Expédié sous 48 h", "emballé à la main"], [ICON.back, "Retours sous 14 jours", "simple et rapide"], [ICON.lock, "Carte ou virement", "paiement sécurisé"]].map(([i, b, s]) => `<div>${i}<p><b>${b}</b><span>${s}</span></p></div>`).join("");
-const news = [...PRODUCTS.filter(p => p.isNew || p.tag === "Nouveau"), ...PRODUCTS.filter(p => !(p.isNew || p.tag === "Nouveau") && p.cat !== "bijoux")].slice(0, 8);
+const news = [...PRODUCTS.filter(p => p.isNew || p.tag === "Nouveau").sort((a, b) => b.id - a.id), ...PRODUCTS.filter(p => !(p.isNew || p.tag === "Nouveau") && p.cat !== "bijoux")].slice(0, 8);
 $("#new").innerHTML = news.map(card).join("");
 $("#storyArt").innerHTML = img("1621846323386-a60faf26f962", "Mains d'artisan travaillant l'argile", 900, 1125);
 $("#regions").innerHTML = REGIONS.slice(0, 4).map(([n, t, q]) => `<a href="${q ? "boutique.html?q=" + encodeURIComponent(q) : "regions.html"}"><h3>${n}</h3><p>${t}</p>${q ? '<span class="go">Voir les pièces</span>' : ""}</a>`).join("");
+const am = byId(ARTICLE_DU_MOIS.id);
+if (am) $("#mois").innerHTML = `<a class="ph" href="produit.html?id=${am.id}">${img(am.ph[0], am.name, 1100, 900)}</a><div><h2>L'article du mois</h2><h3>${esc(am.name)}</h3><p>${esc(ARTICLE_DU_MOIS.text)}</p><div class="p-price">${euro(am.price)}</div><div class="btns"><button class="btn btn-dark" data-add="${am.id}">Ajouter au panier</button><a class="btn" href="produit.html?id=${am.id}">Voir l'article</a></div></div>`;
+const avis = getAvis().slice(0, 3);
+$("#avisBox").innerHTML = avis.length
+  ? `<div class="row-head"><h2>Vos avis</h2></div><div class="avis-list">${avis.map(a => avisCard(a, true)).join("")}</div>`
+  : `<div class="avis-vide"><h2>Vos avis</h2><p>La boutique vient d'ouvrir. Vous avez reçu votre commande ? Donnez votre avis en bas de la fiche de l'article.</p><a class="btn" href="boutique.html">Voir les articles</a></div>`;
 $("#clear").innerHTML = [
   ["Livraison", SHIPPING.map(x => `${x.name} : <b>${euro(x.price)}</b> (${x.delay})`).join("<br>") + `<br><b>Offerte dès ${FREE_FROM} €</b> d'achat`],
   ["Expédition", "Sous 48 h ouvrées, chaque colis est emballé à la main"],

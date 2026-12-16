@@ -490,3 +490,37 @@ footer.site .bottom { border-top: 1px solid #333; margin-top: 44px; padding-top:
 .foot-trust { color: var(--muted); font-family: Commissioner, sans-serif; font-size: 12px; text-align: center; }
 .story p, .clear > div > p { color: #4f463e; }
 .story p { font-size: 18px; } .reg p { color: #4f463e; }
+
+/* ---------- Article du mois, avis, senteurs ---------- */
+.mois { display: grid; grid-template-columns: 1.15fr 1fr; background: var(--bg-2); align-items: stretch; }
+.mois .ph { display: block; min-height: 420px; position: relative; overflow: hidden; }
+.mois .ph img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.mois > div { padding: clamp(28px, 5vw, 70px); align-self: center; }
+.mois h2 { font-size: clamp(32px, 3.6vw, 48px); }
+.mois h3 { font-size: 14px; margin: 18px 0 10px; }
+.mois p { color: #4f463e; font-size: 18px; }
+.mois .p-price { font-family: Commissioner, sans-serif; font-size: 22px; margin: 18px 0 22px; }
+.mois .btns { display: flex; gap: 12px; flex-wrap: wrap; }
+.notes { display: grid; grid-template-columns: 70px 1fr; font-family: Commissioner, sans-serif; font-size: 14px; padding-bottom: 14px; }
+.notes dt, .notes dd { padding: 9px 0; border-bottom: 1px solid var(--line); }
+.notes dt { color: var(--caramel); font-weight: 500; }
+.stars { color: var(--caramel); letter-spacing: 2px; font-size: 17px; }
+.stars i { color: var(--line); font-style: normal; }
+.moy { font-family: Commissioner, sans-serif; font-size: 14px; }
+.avis-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 18px; }
+.avis-card { background: var(--bg); border: 1px solid var(--line); padding: 22px; overflow-wrap: anywhere; }
+.avis-card p { margin: 10px 0; }
+.avis-card small, .avis-form small, .muted { font-family: Commissioner, sans-serif; font-size: 13px; color: var(--muted); }
+.avis-vide { display: grid; grid-template-columns: 1fr 1.4fr auto; gap: 30px; align-items: center; }
+.avis-vide h2 { font-size: clamp(30px, 3.2vw, 40px); }
+.avis-form { margin-top: 20px; }
+.avis-form summary { list-style: none; cursor: pointer; }
+.avis-form summary::-webkit-details-marker { display: none; }
+.avis-form form { display: grid; gap: 16px; max-width: 520px; margin-top: 22px; }
+.avis-form label { display: grid; gap: 6px; font-size: 13px; }
+.avis-form input, .avis-form select, .avis-form textarea { border: 1px solid var(--line); background: var(--white); padding: 12px; font-size: 16px; width: 100%; }
+@media (max-width: 680px) {
+  .mois, .avis-vide { grid-template-columns: 1fr; }
+  .mois .ph { min-height: 300px; }
+  .avis-vide { gap: 14px; justify-items: start; }
+}
