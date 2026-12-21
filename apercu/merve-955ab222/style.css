@@ -473,3 +473,5 @@
     .parcours .chapeau { margin-top: -10px; }
   }
   footer .coord a { display: block; white-space: nowrap; }
+
+footer .siret { margin-top: 4px; font-size: .85rem; opacity: .75; }
