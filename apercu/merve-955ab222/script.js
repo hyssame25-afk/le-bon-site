@@ -5,7 +5,7 @@
     btnMenu.setAttribute('aria-expanded', ouvert);
   });
   
-  const DEST = 'tokmerve.intelcia@gmail.com';
+  const DEST = 'contact@merve-assistance.fr';
   const form = document.getElementById('form');
   if (form) {
   const err = document.getElementById('erreur');
