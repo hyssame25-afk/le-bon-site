@@ -100,7 +100,7 @@
       <button class="btn" id="new">+ Ajouter un article</button>
     </div>
     <div class="list" id="list"></div>
-    <p class="note">Les 71 articles d'exemple de la maquette ne sont pas modifiables ici. Seuls vos articles ajoutés apparaissent dans cette liste.</p>
+    <p class="note">Les 223 articles d'exemple de la maquette ne sont pas modifiables ici. Seuls vos articles ajoutés apparaissent dans cette liste.</p>
   </section>
 
   <section id="edit" hidden>
@@ -116,7 +116,8 @@
             <option value="textiles">Textile</option>
             <option value="cuir">Cuir et babouches</option>
             <option value="bienetre">Bien-être</option>
-            <option value="parfums">Parfums</option>
+            <option value="parfums:dubai">Parfums de Dubaï</option>
+            <option value="parfums:chogan">Parfums Chogan</option>
             <option value="epicerie">Épicerie fine</option>
             <option value="bijoux">Bijoux</option>
           </select>
@@ -179,7 +180,7 @@
 
 <script>
 const KEY = "mm_articles";
-const NAMES = { deco: "Décoration", vaisselle: "Art de la table", paniers: "Paniers", textiles: "Textile", cuir: "Cuir et babouches", bienetre: "Bien-être", parfums: "Parfums", epicerie: "Épicerie fine", bijoux: "Bijoux" };
+const NAMES = { deco: "Décoration", vaisselle: "Art de la table", paniers: "Paniers", textiles: "Textile", cuir: "Cuir et babouches", bienetre: "Bien-être", parfums: "Parfums", "parfums:dubai": "Parfums de Dubaï", "parfums:chogan": "Parfums Chogan", chogan: "Parfums Chogan", epicerie: "Épicerie fine", bijoux: "Bijoux" };
 const load = () => { try { return JSON.parse(localStorage.getItem(KEY) || "[]"); } catch (e) { return []; } };
 const save = a => { try { localStorage.setItem(KEY, JSON.stringify(a)); return true; } catch (e) { alert("Mémoire de la démo pleine : retirez un article ou utilisez des photos plus légères."); return false; } };
 const euro = n => n == null ? "?? €" : n.toFixed(2).replace(".", ",") + " €";
