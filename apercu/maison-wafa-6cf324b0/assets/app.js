@@ -72,6 +72,7 @@ const mark = (text, q) => {
 const spec = (p, k) => ((p.specs || []).find(s => s[0] === k) || [])[1] || "";
 const matLine = p => {
   if (p.notes) return p.notes[2];
+  if (p.cat === "chogan") return [spec(p, "Pour"), spec(p, "Contenance")].filter(Boolean).join(", ");
   const m = spec(p, "Matière") || spec(p, "Composition"), o = spec(p, "Origine");
   return [m, o && o !== "Maroc" ? o : ""].filter(Boolean).join(", ");
 };
@@ -102,6 +103,7 @@ const NAV = [
   ["boutique.html?cat=textiles", "Textile", "textiles"],
   ["boutique.html?cat=bienetre", "Bien-être", "bienetre"],
   ["boutique.html?cat=parfums", "Parfums", "parfums"],
+  ["boutique.html?cat=chogan", "Chogan", "chogan"],
   ["boutique.html?cat=bijoux", "Bijoux", "bijoux"],
   ["regions.html", "Le Maroc", "regions"],
   ["a-propos.html", "À propos", "apropos"],
@@ -257,7 +259,7 @@ const shipBar = sub => {
 };
 
 // "A associer avec" : 3 articles qui vont avec le dernier article ajoute
-const COMPL = { vaisselle: ["vaisselle", "epicerie"], deco: ["textiles", "deco"], paniers: ["textiles", "deco"], textiles: ["deco", "paniers"], cuir: ["cuir", "textiles"], bienetre: ["bienetre", "textiles"], epicerie: ["vaisselle", "epicerie"], bijoux: ["bijoux", "parfums"], parfums: ["parfums", "bienetre"] };
+const COMPL = { vaisselle: ["vaisselle", "epicerie"], deco: ["textiles", "deco"], paniers: ["textiles", "deco"], textiles: ["deco", "paniers"], cuir: ["cuir", "textiles"], bienetre: ["bienetre", "textiles"], epicerie: ["vaisselle", "epicerie"], bijoux: ["bijoux", "parfums"], parfums: ["parfums", "bienetre"], chogan: ["chogan"] };
 const pairs = (c, sub) => {
   const last = byId(c[c.length - 1].id), inCart = new Set(c.map(l => +l.id)), aim = Math.max(FREE_FROM - sub, 15);
   return (COMPL[last.cat] || [last.cat]).flatMap((cat, i) => PRODUCTS

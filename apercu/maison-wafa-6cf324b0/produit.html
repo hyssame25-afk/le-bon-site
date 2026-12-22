@@ -7,8 +7,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Commissioner:wght@300;400;500;600&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/style.css?v=10">
-<script src="assets/data.js?v=10"></script>
+<link rel="stylesheet" href="assets/style.css?v=14">
+<script src="assets/data.js?v=14"></script>
 <title>Article | Maison Wafa</title>
 </head>
 <body data-page="produit">
@@ -25,7 +25,7 @@
     <div class="row-scroll" id="recent"></div>
   </section>
 </main>
-<script src="assets/app.js?v=10"></script>
+<script src="assets/app.js?v=14"></script>
 <script>
 const p = byId(param("id")) || PRODUCTS[0];
 const out = p.tag === "Épuisé" || p.stock === "0";
@@ -66,7 +66,7 @@ $("#product").innerHTML = `<div class="product">
     <h1>${esc(p.name)}</h1>
     <div class="p-price">${euro(p.price)}</div>
     <div class="tax">TTC, frais de livraison calculés au panier</div>
-    <div class="made">${p.notes ? `Eau de parfum` : p.fm ? `<b>Fait main :</b> façonné à la main par un artisan. Chaque pièce est un peu différente.` : `Fabrication : non faite main.`}</div>
+    <div class="made">${p.cat === "parfums" || p.cat === "chogan" ? `Eau de parfum` : p.fm ? `<b>Fait main :</b> façonné à la main par un artisan. Chaque pièce est un peu différente.` : `Fabrication : non faite main.`}</div>
     <div class="stock${out ? " out" : ""}">${out ? "Épuisé pour le moment" : "En stock, expédié sous 48 h"}</div>
     ${out ? "" : `<div class="eta">${ICON.truck} Commandé aujourd'hui, reçu entre le <b>${dayFr(eta[0])}</b> et le <b>${dayFr(eta[1])}</b></div>`}
     <p style="margin-bottom:24px">${esc(p.desc)}</p>
@@ -82,7 +82,7 @@ $("#product").innerHTML = `<div class="product">
       <div>${ICON.mail} <span>Une question ? <a href="contact.html?sujet=${encodeURIComponent(p.name)}">Nous répondons sous 24 h</a></span></div>
     </div>
     <div class="acc">
-      ${p.notes ? `<details open><summary>Senteurs et composition</summary><dl class="notes">${["Tête", "Cœur", "Fond"].map((t, i) => `<dt>${t}</dt><dd>${esc(p.notes[i])}</dd>`).join("")}</dl></details>` : `<details open><summary>L'histoire de cette pièce</summary><div class="story-p">${story(p)}</div></details>`}
+      ${p.cat === "chogan" && !p.notes ? `<details open><summary>Senteurs et composition</summary><p>La description des senteurs arrive bientôt.</p></details>` : p.notes ? `<details open><summary>Senteurs et composition</summary><dl class="notes">${["Tête", "Cœur", "Fond"].map((t, i) => `<dt>${t}</dt><dd>${esc(p.notes[i])}</dd>`).join("")}</dl></details>` : `<details open><summary>L'histoire de cette pièce</summary><div class="story-p">${story(p)}</div></details>`}
       <details><summary>Caractéristiques</summary><ul class="specs">${(p.specs || []).map(([a, b]) => `<li><span>${esc(a)}</span>${esc(b)}</li>`).join("")}</ul></details>
       <details><summary>Livraison</summary><p>${SHIPPING.map(s => `${s.name} : ${euro(s.price)} (${s.delay})`).join("<br>")}<br>Offerte dès ${FREE_FROM} € d'achat. Chaque pièce est emballée avec soin.</p></details>
       <details><summary>Retours</summary><p>Vous avez 14 jours après réception pour nous renvoyer l'article, dans son état d'origine. <a href="livraison-retours.html#retours">Comment faire</a></p></details>
